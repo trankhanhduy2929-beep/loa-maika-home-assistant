@@ -2,6 +2,20 @@
 
 Các thay đổi đáng chú ý của dự án được ghi tại đây.
 
+## [1.29.9] - 2026-12-06
+
+### Changed
+
+- Link **portal** trong form kích hoạt và panel MAIKA chuyển sang
+  `https://dkore.vndns.io.vn/maika`. Khách có thể đăng ký/đăng nhập, xem license
+  key, quản lý thiết bị và mua gói trực tiếp trên DKore bằng tài khoản MAIKA cũ.
+- Tài khoản Google vẫn mở portal MAIKA cũ; license key, activation server,
+  public key và dữ liệu khách hiện có không đổi.
+
+### Tests
+
+- `validate_repository.py` và `build_release.py` chạy với tag `v1.29.9`.
+
 ## [1.29.8] - 2026-11-01
 
 ### Fixed

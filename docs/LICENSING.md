@@ -21,9 +21,14 @@ Luồng khách hàng:
 5. Server trả signed lease ngay, không cần gửi mã chờ người bán duyệt.
 6. Khách nhập tài khoản MAIKA và sử dụng.
 
-Từ portal tự phục vụ, người dùng có thể đăng nhập Google (khi OAuth đã cấu
-hình) hoặc đăng ký bằng email/SĐT + mật khẩu, nhận trial 1 ngày, mua gói 1
-tháng/vĩnh viễn qua PayOS và xem lại lịch sử/key cũ. License và
+Từ bản `1.29.9`, link portal trong form kích hoạt mở
+`https://dkore.vndns.io.vn/maika`. Từ portal DKore, người dùng có thể đăng ký
+hoặc đăng nhập bằng tài khoản MAIKA cũ, xem license key, quản lý thiết bị và mua
+gói qua PayOS. Tài khoản Google vẫn dùng portal MAIKA cũ.
+
+Từ portal MAIKA, người dùng có thể đăng nhập Google (khi OAuth đã cấu hình) hoặc
+đăng ký bằng email/SĐT + mật khẩu, nhận trial 1 ngày, mua gói 1 tháng/vĩnh viễn
+qua PayOS và xem lại lịch sử/key cũ. License và
 installation đã tồn tại trước portal tiếp tục hoạt động; người dùng chỉ cần nhập
 key cũ một lần trong portal nếu muốn gắn nó vào tài khoản để xem lại sau này.
 

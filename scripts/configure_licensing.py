@@ -19,6 +19,7 @@ MIRROR_CONFIG_PATH = (
     / "loa-maika-home-assistant-github-minimal/custom_components/maika/license_config.py"
 )
 DEFAULT_PORTAL_URL = ""
+DEFAULT_LICENSE_PORTAL_URL = "https://dkore.vndns.io.vn/maika"
 
 
 def normalize_server_url(value: str) -> str:
@@ -62,6 +63,11 @@ def main() -> int:
         help="Optional HTTPS public Vercel portal URL used for the bundled MP3.",
     )
     parser.add_argument(
+        "--license-portal-url",
+        default=DEFAULT_LICENSE_PORTAL_URL,
+        help="Public customer portal URL (defaults to DKore /maika).",
+    )
+    parser.add_argument(
         "--public-key-b64-file",
         type=Path,
         help="Optional Base64 DER Ed25519 public key file for a planned key rotation.",
@@ -88,12 +94,13 @@ def main() -> int:
         else DEFAULT_PORTAL_URL
     )
 
+    license_portal_url = normalize_server_url(args.license_portal_url)
     content = (
         '"""Build-time licensing configuration for MAIKA."""\n\n'
         "from __future__ import annotations\n\n"
         f"DEFAULT_LICENSE_SERVER_URL = {json.dumps(server_url)}\n"
         f"PORTAL_PUBLIC_URL = {json.dumps(portal_url)}\n"
-        'LICENSE_PORTAL_URL = f"{PORTAL_PUBLIC_URL}/portal" if PORTAL_PUBLIC_URL else ""\n'
+        f"LICENSE_PORTAL_URL = {json.dumps(license_portal_url)}\n"
         "BUNDLED_VOICE_SUCCESS_AUDIO_URL = (\n"
         '    f"{PORTAL_PUBLIC_URL}/mp3/maika.mp3" if PORTAL_PUBLIC_URL else ""\n'
         ")\n"
